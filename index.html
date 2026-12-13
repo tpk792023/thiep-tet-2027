@@ -74,7 +74,7 @@ svg text{font-family:Lobster,cursive}
 <p class="ky"><b>Thầy Tống Phước Khải</b>Giáo viên Khoa học tự nhiên<br>Trường TH &amp; THCS Đa Phước</p>
 </div>
 <div class="nut"><button id="nhac" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4.5 20 2v13.2a3.3 3 0 1 1-2-2.7V7l-7 1.6v9.1a3.3 3 0 1 1-2-2.7Z" fill="currentColor"/></svg><span>Bật nhạc</span></button>
-<a id="yt" href="https://www.youtube.com/watch?v=ztyGMOF1JOc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="25" height="18" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#e3202d"/><path d="M11 5.6v8.8L19 10Z" fill="#fff"/></svg><span class="dai">Nghe nhạc Tết trên YouTube</span><span class="ngan">Nhạc Tết YouTube</span></a></div>
+<a id="yt" href="https://www.youtube.com/watch?v=sumLUYD0S88" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="25" height="18" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#e3202d"/><path d="M11 5.6v8.8L19 10Z" fill="#fff"/></svg><span class="dai">Nghe nhạc Tết trên YouTube</span><span class="ngan">Nhạc Tết YouTube</span></a></div>
 </article>
 <svg class="de" id="de1" viewBox="0 0 300 390" role="img" aria-label="Dê trắng mặc áo đỏ thêu chữ Tết"></svg>
 <svg id="mam" viewBox="0 0 400 190" role="img" aria-label="Mâm mứt Tết, bánh chưng và thỏi vàng"></svg>
@@ -251,7 +251,7 @@ addEventListener('hashchange',()=>{if(dangBat)phat();else soan(banNhac())});
 nut.addEventListener('click',e=>{e.stopPropagation();daChon=true;bat(!dangBat)});
 const dongPhim=()=>{$('phim').hidden=true;$('cho').textContent='';$('yt').focus()};
 $('yt').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();daChon=true;if(dangBat)bat(false);
- const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/ztyGMOF1JOc?autoplay=1&playsinline=1&rel=0';f.title='Nhạc Tết trên YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/sumLUYD0S88?autoplay=1&playsinline=1&rel=0';f.title='Nhạc Tết trên YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
  $('cho').replaceChildren(f);$('phim').hidden=false;$('dong').focus()});
 $('dong').addEventListener('click',dongPhim);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('phim').hidden)dongPhim()});
