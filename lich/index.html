@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Lịch vạn niên</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Lịch vạn niên 1900–2100: ngày âm, can chi, tiết khí, giờ hoàng đạo, đổi ngày âm dương, ghi ngày giỗ và sinh nhật.">
+<meta property="og:image" content="https://tpk792023.github.io/thiep-tet-2027/lich/icon-512.png"><meta property="og:title" content="Lịch vạn niên"><meta property="og:description" content="Ngày âm, can chi, tiết khí, đổi ngày âm dương. Dùng được cả khi không có mạng.">
+<meta name="theme-color" content="#22402F">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700;800&display=swap">
+<link rel="stylesheet" href="kieu.css"></head>
+<body>
+<nav aria-label="Các phần của lịch">
+<button type="button" data-muc="lich"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>Lịch</button>
+<button type="button" data-muc="doi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.5h15l-4-4M20 15.5H5l4 4"/></svg>Đổi ngày</button>
+<button type="button" data-muc="nho"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5h12v17l-6-4.2-6 4.2Z"/></svg>Ngày nhớ</button>
+</nav>
+<main>
+<section id="lich">
+ <article id="to" aria-live="polite">
+  <svg id="hoa" aria-hidden="true" viewBox="0 400 780 800" preserveAspectRatio="xMidYMid slice"></svg>
+  <div class="duong"><p id="thu"></p><p id="so"></p><p id="tn"></p></div>
+  <div class="amb"><div><p class="nho">Âm lịch</p><p id="amso"></p><p id="amth"></p></div><div class="trang"><svg id="trang" viewBox="-50 -50 100 100" role="img"></svg><p id="tentrang"></p></div></div>
+  <ul id="sk"></ul>
+  <dl id="ct"></dl>
+ </article>
+ <div id="bang">
+  <header><button type="button" id="truoc" aria-label="Tháng trước">‹</button><button type="button" id="tieude" aria-expanded="false" aria-controls="chon"></button><button type="button" id="sau" aria-label="Tháng sau">›</button><button type="button" id="nay">Hôm nay</button></header>
+  <form id="chon" hidden><label>Tháng <select id="cth"></select></label><label>Năm <input id="cn" type="number" min="1900" max="2100" inputmode="numeric" required></label><button class="chinh">Xem</button></form>
+  <div class="hang" aria-hidden="true"><span>Hai</span><span>Ba</span><span>Tư</span><span>Năm</span><span>Sáu</span><span>Bảy</span><span class="cn">CN</span></div>
+  <div id="luoi"></div>
+  <h2 id="tdth"></h2><ul id="skth" class="ds"></ul>
+ </div>
+</section>
+<section id="doi" hidden>
+ <h1>Đổi ngày</h1>
+ <div class="doi2">
+ <form id="d1"><h2>Dương sang âm</h2><div class="o3"><label>Ngày <input name="d" type="number" min="1" max="31" inputmode="numeric" required></label><label>Tháng <input name="m" type="number" min="1" max="12" inputmode="numeric" required></label><label>Năm <input name="y" type="number" min="1900" max="2100" inputmode="numeric" required></label></div><button class="chinh">Đổi sang âm lịch</button><div class="kq" role="status"></div></form>
+ <form id="d2"><h2>Âm sang dương</h2><div class="o3"><label>Ngày <input name="d" type="number" min="1" max="30" inputmode="numeric" required></label><label>Tháng <input name="m" type="number" min="1" max="12" inputmode="numeric" required></label><label>Năm <input name="y" type="number" min="1900" max="2100" inputmode="numeric" required></label></div><label class="tick" hidden><input type="checkbox" name="n"> <span></span></label><button class="chinh">Đổi sang dương lịch</button><div class="kq" role="status"></div></form>
+ </div>
+</section>
+<section id="nho" hidden>
+ <h1>Ngày nhớ</h1>
+ <div class="doi2">
+ <form id="them"><h2>Thêm ngày giỗ, sinh nhật</h2><label>Tên ngày <input name="t" maxlength="60" required placeholder="Ví dụ: Giỗ ông nội"></label><fieldset><legend>Tính theo</legend><label><input type="radio" name="l" value="am" checked> Âm lịch</label><label><input type="radio" name="l" value="duong"> Dương lịch</label></fieldset><div class="o3 o2"><label>Ngày <input name="d" type="number" min="1" max="31" inputmode="numeric" required></label><label>Tháng <input name="m" type="number" min="1" max="12" inputmode="numeric" required></label></div><button class="chinh">Lưu ngày này</button><div class="kq" role="status"></div><p class="nho">Danh sách chỉ lưu trên máy này. Xoá dữ liệu trình duyệt hoặc gỡ app thì danh sách cũng mất.</p></form>
+ <div><h2>Sắp tới</h2><ul id="sap" class="ds"></ul></div>
+ </div>
+</section>
+<footer>Thầy Tống Phước Khải · Trường TH &amp; THCS Đa Phước<br>Ngày âm tính theo múi giờ Việt Nam hiện nay. Lịch in trước năm 1968 có thể lệch một ngày hoặc một tháng.</footer>
+</main>
+<script src="am.js"></script><script src="hoa.js"></script><script src="lich.js"></script>
+</body></html>
