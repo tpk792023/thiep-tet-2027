@@ -52,7 +52,18 @@ svg text{font-family:Lobster,cursive}
 .ngan{display:none}
 #phim{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:14px;padding:14px;background:#2b0208d9;cursor:default}
 #phim[hidden]{display:none}
-#phim iframe{display:block;width:min(92vw,820px,120vh);aspect-ratio:16/9;border:3px solid #ffcf45;border-radius:18px;background:#000;box-shadow:0 0 30px #ff9a2a99}
+#hop{display:flex;flex-direction:column;gap:12px;width:min(92vw,430px)}
+#phim iframe{display:block;width:100%;aspect-ratio:16/9;border:3px solid #ffcf45;border-radius:18px;background:#000;box-shadow:0 0 30px #ff9a2a99}
+#ben{display:flex;flex-direction:column;min-height:0;overflow:hidden;border:2px solid #ffcf45;border-radius:18px;background:#5e0714}
+#ben h2{margin:0;padding:12px 16px 8px;font:400 24px/1.3 Lobster,cursive;color:#ffe28a}
+#ds{flex:1;min-height:0;max-height:calc(100dvh - 56vw - 170px);margin:0;padding:0 8px 8px;list-style:none;overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#ffcf45 transparent}
+#ds button{display:grid;grid-template-columns:26px 1fr;gap:0 8px;align-items:center;width:100%;min-height:48px;padding:6px 10px;border:0;border-radius:12px;background:none;color:#fff6e3;font:400 14px/1.35 "Be Vietnam Pro",system-ui,sans-serif;text-align:left;cursor:pointer}
+#ds button:hover{background:#7d1224}
+#ds button:focus-visible{outline:3px solid #fff6e3;outline-offset:-3px}
+#ds i{grid-row:span 2;font-style:normal;text-align:center;color:#ffcf45;font-variant-numeric:tabular-nums}
+#ds b{font-weight:600;font-size:16px}
+#ds [aria-current]{background:#ffd75e;color:#7a0a1b}#ds [aria-current] i{color:#b3122a}
+@media(min-width:760px),(min-width:540px) and (orientation:landscape){#hop{flex-direction:row;align-items:stretch;width:min(94vw,1120px,calc((100vh - 96px)*2.3))}#cho{flex:1;min-width:0}#ben{flex:0 0 clamp(220px,32%,320px);position:relative}#ds{position:absolute;inset:52px 0 0;max-height:none}}
 #dong{min-height:44px;padding:0 24px;border:0;border-radius:22px;background:#ffd75e;color:#7a0a1b;font:600 16px/1 "Be Vietnam Pro",system-ui,sans-serif;cursor:pointer}
 #dong:focus-visible{outline:3px solid #fff6e3;outline-offset:3px}
 @media(max-width:759px){.dai{display:none}.ngan{display:inline}.nut{gap:8px}#nhac,#yt{font-size:15px;padding:0 14px 0 12px;white-space:nowrap}}
@@ -74,14 +85,14 @@ svg text{font-family:Lobster,cursive}
 <p class="ky"><b>Thầy Tống Phước Khải</b>Giáo viên Khoa học tự nhiên<br>Trường TH &amp; THCS Đa Phước</p>
 </div>
 <div class="nut"><button id="nhac" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 4.5 20 2v13.2a3.3 3 0 1 1-2-2.7V7l-7 1.6v9.1a3.3 3 0 1 1-2-2.7Z" fill="currentColor"/></svg><span>Bật nhạc</span></button>
-<a id="yt" href="https://www.youtube.com/watch?v=ORQwh_xsJ14" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="25" height="18" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#e3202d"/><path d="M11 5.6v8.8L19 10Z" fill="#fff"/></svg><span class="dai">Nghe nhạc Tết trên YouTube</span><span class="ngan">Nhạc Tết YouTube</span></a></div>
+<a id="yt" href="https://www.youtube.com/watch?v=mvxlpZ9IDcc" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 28 20" width="25" height="18" aria-hidden="true"><rect width="28" height="20" rx="5.5" fill="#e3202d"/><path d="M11 5.6v8.8L19 10Z" fill="#fff"/></svg><span class="dai">Nghe bài hát xuân</span><span class="ngan">Bài hát xuân</span></a></div>
 </article>
 <svg class="de" id="de1" viewBox="0 0 300 390" role="img" aria-label="Dê trắng mặc áo đỏ thêu chữ Tết"></svg>
 <svg id="mam" viewBox="0 0 400 190" role="img" aria-label="Mâm mứt Tết, bánh chưng và thỏi vàng"></svg>
 <svg class="de" id="de2" viewBox="0 0 300 390" role="img" aria-label="Dê trắng mặc áo đỏ thêu chữ Tết"></svg>
 <canvas id="roi" aria-hidden="true"></canvas>
 </main>
-<div id="phim" role="dialog" aria-modal="true" aria-label="Nhạc Tết trên YouTube" hidden><div id="cho"></div><button id="dong" type="button">Đóng, về thiệp</button></div>
+<div id="phim" role="dialog" aria-modal="true" aria-label="Bài hát xuân trên YouTube" hidden><div id="hop"><div id="cho"></div><div id="ben"><h2>Bài hát xuân</h2><ol id="ds"></ol></div></div><button id="dong" type="button">Đóng, về thiệp</button></div>
 <script>
 {
 const LOI={
@@ -249,10 +260,39 @@ const bat=b=>{try{
  dangBat=b;ghi()}catch(e){nut.hidden=true}};
 addEventListener('hashchange',()=>{if(dangBat)phat();else soan(banNhac())});
 nut.addEventListener('click',e=>{e.stopPropagation();daChon=true;bat(!dangBat)});
-const dongPhim=()=>{$('phim').hidden=true;$('cho').textContent='';$('yt').focus()};
+// Danh sách bài hát xuân: [mã video YouTube, tên bài, ca sĩ]. Thêm, bớt, đổi thứ tự ở đây.
+const BAI=[
+ ['mvxlpZ9IDcc','Xuân Đã Về','Lưu Ánh Loan'],
+ ['sumLUYD0S88','Xuân Ước Nguyện','Sa Huỳnh'],
+ ['18lVcz3wkWw','Mùa Xuân Ơi','Hương Ly'],
+ ['3c4LuWYp_UA','Ngày Tết Quê Em','Thanh Ngọc'],
+ ['NeOxvybING8','Ly Rượu Mừng','Đức Tuấn'],
+ ['t1cFLD06jlw','Đón Xuân','Quỳnh Trang'],
+ ['_E4oBmtUulw','Như Hoa Mùa Xuân','Phùng Khánh Linh, Wren Evans'],
+ ['oBEYZSD1GjY','Khúc Giao Mùa','Mỹ Linh, Minh Quân'],
+ ['Mfts2mt1B6Q','Mùa Xuân Đầu Tiên','Uyên Linh'],
+ ['iy53wPnNCYU','Đi Để Trở Về','Soobin Hoàng Sơn'],
+ ['3Uo0JAUWijM','Happy New Year','ABBA'],
+ ['ORQwh_xsJ14','Liên khúc Ước Nguyện Đầu Xuân','Nhạc xuân bolero']];
+let may,sanSang=false,baiDang=0,loiLien=0,hen;
+const nutBai=BAI.map(([,ten,casi],i)=>{const li=document.createElement('li'),b=document.createElement('button');b.type='button';
+ for(const [t,x] of [['i',i+1],['b',ten],['span',casi]]){const e=document.createElement(t);e.textContent=x;b.append(e)}
+ b.addEventListener('click',()=>{loiLien=0;mo(i)});li.append(b);$('ds').append(li);return b});
+const danhDau=i=>{baiDang=i;nutBai.forEach((b,k)=>{if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current');b.firstChild.textContent=k===i?'♫':k+1});
+ const o=$('ds'),b=nutBai[i],d=b.getBoundingClientRect(),c=o.getBoundingClientRect();if(d.top<c.top)o.scrollTop-=c.top-d.top;else if(d.bottom>c.bottom)o.scrollTop+=d.bottom-c.bottom};
+const keTiep=()=>mo((baiDang+1)%BAI.length);
+// Thư viện của YouTube báo khi nào hết bài để chuyển sang bài sau
+let tai;const taiYT=()=>tai||(tai=new Promise((ok,hong)=>{if(window.YT&&YT.Player)return ok();window.onYouTubeIframeAPIReady=ok;const k=document.createElement('script');k.src='https://www.youtube.com/iframe_api';k.onerror=()=>{tai=null;hong()};document.head.append(k)}));
+function mo(i){clearTimeout(hen);danhDau(i);if(sanSang){may.loadVideoById(BAI[i][0]);return}
+ const f=document.createElement('iframe');f.src=`https://www.youtube.com/embed/${BAI[i][0]}?autoplay=1&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;f.title='Bài hát xuân trên YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ $('cho').replaceChildren(f);may=null;
+ taiYT().then(()=>{if(!f.isConnected)return;const m=may=new YT.Player(f,{events:{
+  onReady:()=>{if(may===m)sanSang=true},
+  onStateChange:e=>{if(may!==m)return;if(e.data===1)loiLien=0;if(e.data===0)keTiep()},
+  onError:()=>{if(may===m&&++loiLien<BAI.length){clearTimeout(hen);hen=setTimeout(keTiep,1500)}}}})}).catch(()=>{})}
+const dongPhim=()=>{clearTimeout(hen);may=null;sanSang=false;$('phim').hidden=true;$('cho').textContent='';$('yt').focus()};
 $('yt').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();daChon=true;if(dangBat)bat(false);
- const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/ORQwh_xsJ14?autoplay=1&playsinline=1&rel=0';f.title='Nhạc Tết trên YouTube';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
- $('cho').replaceChildren(f);$('phim').hidden=false;$('dong').focus()});
+ $('phim').hidden=false;loiLien=0;mo(baiDang);nutBai[baiDang].focus()});
 $('dong').addEventListener('click',dongPhim);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('phim').hidden)dongPhim()});
 thiep.addEventListener('click',()=>{if(!daChon){daChon=true;bat(true)}});
