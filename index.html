@@ -184,10 +184,32 @@ const chay=t=>{const dt=Math.min(.05,(t-truoc)/1000||0);truoc=t;
 const quanSat=new ResizeObserver(co);quanSat.observe(thiep);requestAnimationFrame(chay);
 thiep.addEventListener('click',e=>{if(it.matches)return;const b=thiep.getBoundingClientRect();no(e.clientX-b.left,e.clientY-b.top,72)});
 
-// Nhạc xuân tự soạn, phối EDM 130 nhịp/phút: đàn gảy, sáo, tiếng điện tử, trống. Ngũ cung Sol, 16 nhịp chơi hai lượt.
+// Nhạc xuân tự soạn, một giai điệu ngũ cung với hai bản phối. Ngũ cung Sol, 16 nhịp chơi hai lượt.
 const GIAI=['74 1 76 1 79 2 76 1 74 1 71 2','71 1 74 1 76 2 79 1 76 1 76 2','76 1 79 1 81 2 79 1 76 1 74 2','74 1 76 1 74 1 71 1 69 4','74 1 76 1 79 2 76 1 74 1 71 2','71 1 74 1 76 2 79 1 76 1 76 2','81 1 79 1 76 2 74 1 76 1 69 2','71 1 69 1 67 2 74 1 71 1 67 2','79 2 76 1 79 1 81 2 79 2','83 2 81 1 79 1 74 4','76 1 76 1 79 1 81 1 83 2 81 2','81 1 79 1 76 1 79 1 81 4','83 2 79 1 83 1 86 2 83 2','81 1 83 1 81 1 79 1 76 4','74 1 76 1 79 1 81 1 74 1 76 1 69 2','71 1 74 1 79 2 79 4'];
 const HOA_AM='G E C D G E C G C G C D E C D G'.split(' '),BAC={G:[43,[59,62,67]],E:[40,[59,64,67]],C:[48,[60,64,67]],D:[50,[62,66,69]]};
-function nhac(sr){
+// Bản nhẹ nhàng kiểu dân gian, dành cho phụ huynh
+function nhacNhe(sr){
+ const ne=60/108/2,N=Math.round(32*8*ne*sr),o=new Float32Array(N),hz=m=>440*2**((m-69)/12),cong=(i,v)=>{o[i%N]+=v};
+ const gay=(t,m,to,dai)=>{const f=hz(m),L=sr/f-.5,P=Math.floor(L),a=L-P,g=10**(-3/(f*dai)),n=Math.floor(dai*sr),y=new Float32Array(n),b=Math.round(t*sr);let tb=0;
+  for(let i=0;i<P;i++){y[i]=Math.random()*2-1;tb+=y[i]/P}for(let i=0;i<P;i++)y[i]-=tb;
+  for(let k=0;k<2;k++){let q=y[P-1];for(let i=0;i<P;i++){const z=y[i];y[i]=.5*(z+q)*1.25;q=z}}
+  for(let i=P+2;i<n;i++)y[i]+=g*(.5*(1-a)*y[i-P]+.5*y[i-P-1]+.5*a*y[i-P-2]);
+  for(let i=0;i<n;i++)cong(b+i,y[i]*to*Math.min(1,(n-i)/800))};
+ const sao=(t,m,to,dai)=>{const f=hz(m),n=Math.floor(dai*sr),b=Math.round(t*sr);let p=0;for(let i=0;i<n;i++){const s=i/sr;p+=2*Math.PI*f*(1+.005*Math.sin(34*s)*Math.min(1,s*4))/sr;cong(b+i,to*Math.min(1,s/.04,(n-i)/sr/.06)*(Math.sin(p)+.28*Math.sin(2*p)+.1*Math.sin(3*p)))}};
+ const trong=(t,to,f0=62)=>{const b=Math.round(t*sr);let p=0;for(let i=0;i<sr*.4;i++){const s=i/sr;p+=2*Math.PI*(f0+90*Math.exp(-s*38))/sr;cong(b+i,to*Math.sin(p)*Math.exp(-s*10))}};
+ const mo=(t,to,f)=>{const b=Math.round(t*sr);for(let i=0;i<sr*.07;i++){const s=i/sr;cong(b+i,to*Math.exp(-s*75)*(Math.sin(2*Math.PI*f*s)+.5*Math.sin(2*Math.PI*f*2.6*s)))}};
+ const choe=(t,to)=>{const b=Math.round(t*sr);let q=0;for(let i=0;i<sr*.7;i++){const r=Math.random()*2-1;cong(b+i,to*(r-q)*Math.exp(-i/sr*7));q=r}};
+ for(let k=0;k<32;k++){const j=k%16,l2=k>15,t0=k*8*ne,[tr,hb]=BAC[HOA_AM[j]],q=GIAI[j].split(' ').map(Number);let e=0;
+  for(let i=0;i<q.length;i+=2){const t=t0+e*ne,d=q[i+1];gay(t,q[i],.5,1.1);if(d>3){gay(t+2*ne,q[i],.3,.8);gay(t+3*ne,q[i]-12,.25,.8)}if(l2||j>7)sao(t,q[i],.085,d*ne*.95);e+=d}
+  for(const [u,m] of [[0,tr],[4,tr+7>52?tr-5:tr+7]])gay(t0+u*ne,m,.55,1.3);
+  for(const u of [2,6])hb.forEach((m,i)=>gay(t0+u*ne+i*.012,m,.17,.6));
+  if(l2)for(let u=1;u<8;u+=2)gay(t0+u*ne,hb[(u>>1)%3]+12,.12,.6);
+  trong(t0,.26);trong(t0+4*ne,.18);if(j%8==7){trong(t0+6*ne,.16,88);trong(t0+7*ne,.2,88)}
+  for(let u=0;u<8;u++)mo(t0+u*ne,u%2?.05:.025,u%4==3?1150:900);
+  if(j%4==0)choe(t0,.04)}
+ let dinh=0;for(let i=0;i<N;i++){o[i]=Math.tanh(o[i]*1.7);dinh=Math.max(dinh,Math.abs(o[i]))}for(let i=0;i<N;i++)o[i]*=.85/dinh;return o}
+// Bản EDM, dành cho đồng nghiệp và bạn bè
+function nhacEdm(sr){
  const ne=60/130/2,N=Math.round(32*8*ne*sr),o=new Float32Array(N),tr=new Float32Array(N),hz=m=>440*2**((m-69)/12),cong=(i,v)=>{o[i%N]+=v},go=(i,v)=>{tr[i%N]+=v};
  const gay=(t,m,to,dai)=>{const f=hz(m),L=sr/f-.5,P=Math.floor(L),a=L-P,g=10**(-3/(f*dai)),n=Math.floor(dai*sr),y=new Float32Array(n),b=Math.round(t*sr);let tb=0;
   for(let i=0;i<P;i++){y[i]=Math.random()*2-1;tb+=y[i]/P}for(let i=0;i<P;i++)y[i]-=tb;
@@ -214,15 +236,18 @@ function nhac(sr){
  let dinh=0;const nh=2*ne*sr;for(let i=0;i<N;i++){const s=(i%nh)/nh,nen=i>64*ne*sr?1-.6*Math.exp(-s*5):1-.25*Math.exp(-s*7);o[i]=Math.tanh((o[i]*nen+tr[i]*.75)*1.25);dinh=Math.max(dinh,Math.abs(o[i]))}
  for(let i=0;i<N;i++)o[i]*=.85/dinh;return o}
 
-const nut=$('nhac');let am,dangBat=false,daChon=false;
-const san=new Promise(xong=>{const tu=()=>setTimeout(()=>xong(nhac(32000)),50);try{
- const w=new Worker(URL.createObjectURL(new Blob([`const GIAI=${JSON.stringify(GIAI)},HOA_AM=${JSON.stringify(HOA_AM)},BAC=${JSON.stringify(BAC)};${nhac};const d=nhac(32000);postMessage(d,[d.buffer])`],{type:'text/javascript'})));
- w.onmessage=e=>{xong(e.data);w.terminate()};w.onerror=tu}catch(e){tu()}});
+const nut=$('nhac');let am,nguon,dangBat=false,daChon=false;
+const banNhac=()=>location.hash==='#phu-huynh'?nhacNhe:nhacEdm,kho=new Map();
+const soan=f=>{if(!kho.has(f))kho.set(f,new Promise(xong=>{const tu=()=>setTimeout(()=>xong(f(32000)),50);try{
+ const w=new Worker(URL.createObjectURL(new Blob([`const GIAI=${JSON.stringify(GIAI)},HOA_AM=${JSON.stringify(HOA_AM)},BAC=${JSON.stringify(BAC)};const d=(${f})(32000);postMessage(d,[d.buffer])`],{type:'text/javascript'})));
+ w.onmessage=e=>{xong(e.data);w.terminate()};w.onerror=tu}catch(e){tu()}}));return kho.get(f)};
+soan(banNhac());
 const ghi=()=>{nut.setAttribute('aria-pressed',dangBat);nut.lastElementChild.textContent=dangBat?'Tắt nhạc':'Bật nhạc'};
+const phat=()=>{const f=banNhac();if(nguon&&nguon.f===f)return;if(nguon&&nguon.s)nguon.s.stop();const n=nguon={f};soan(f).then(d=>{if(nguon!==n)return;const bf=am.createBuffer(1,d.length,32000);bf.getChannelData(0).set(d);const s=n.s=am.createBufferSource(),v=am.createGain();s.buffer=bf;s.loop=true;v.gain.value=.8;s.connect(v).connect(am.destination);s.start()})};
 const bat=b=>{try{
- if(b&&!am){const K=window.AudioContext||window.webkitAudioContext;am=new K();am.resume();san.then(d=>{const bf=am.createBuffer(1,d.length,32000);bf.getChannelData(0).set(d);const s=am.createBufferSource();s.buffer=bf;s.loop=true;const v=am.createGain();v.gain.value=.8;s.connect(v).connect(am.destination);s.start()})}
- else if(am)b?am.resume():am.suspend();
+ if(b){if(!am)am=new (window.AudioContext||window.webkitAudioContext)();am.resume();phat()}else if(am)am.suspend();
  dangBat=b;ghi()}catch(e){nut.hidden=true}};
+addEventListener('hashchange',()=>{if(dangBat)phat();else soan(banNhac())});
 nut.addEventListener('click',e=>{e.stopPropagation();daChon=true;bat(!dangBat)});
 const dongPhim=()=>{$('phim').hidden=true;$('cho').textContent='';$('yt').focus()};
 $('yt').addEventListener('click',e=>{e.preventDefault();e.stopPropagation();daChon=true;if(dangBat)bat(false);
